@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer;text-align:left}
 .next{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:12px 20px;font-weight:600;margin-right:8px}
 .alt{background:none;color:var(--ac);border:1px solid var(--ac)}
 .next{margin-bottom:8px}
+a{color:var(--ac)}
 .score{font-size:3rem;font-weight:700;margin:.2em 0}
 li{margin-bottom:10px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
@@ -49,7 +50,25 @@ const D=[
 ['A farmer grafts a cutting from a prize apple tree onto a rootstock. Compared with a tree grown from one of that apple’s seeds, the grafted tree will be…','genetically identical to the parent tree','a mix of DNA from two trees','more genetically varied','half as many chromosomes','Grafting copies the parent by mitosis, so the new tree is a clone. Seeds come from sexual reproduction and vary.'],
 ['Why might a population that reproduces only asexually be at greater risk from a new disease?','Individuals are genetically similar, so many may be susceptible','Asexual organisms cannot repair DNA','They always mutate faster','They reproduce too slowly to survive','Low variation means a disease that can infect one individual may infect most of them.'],
 ['What is the main difference between a stem cell and a nerve cell in the same body?','Stem cells are unspecialized and can differentiate, while nerve cells are specialized','Stem cells have different DNA','Nerve cells divide more often','Stem cells exist only in embryos','All body cells carry the same DNA. Specialization depends on which genes are used.'],
-['A doctor says a tumour is benign. What does that mean?','It does not spread to other parts of the body','It cannot grow','It is made of stem cells','It is not made of cells','Benign tumours can grow but stay in one place. Malignant tumours invade other tissues.']]]]},
+['A doctor says a tumour is benign. What does that mean?','It does not spread to other parts of the body','It cannot grow','It is made of stem cells','It is not made of cells','Benign tumours can grow but stay in one place. Malignant tumours invade other tissues.']]],
+['Bill Nye video: Genes',[
+['In the video, genes are compared to a blueprint. What does that comparison mean?','Genes hold the instructions cells follow to build and run an organism','Genes are the energy a cell uses to grow','Genes are the membrane around each cell','Genes are the food an organism eats','A blueprint is a plan. Genes carry the instructions that cells follow.'],
+['Which statement correctly describes how DNA, genes, and chromosomes are related?','Chromosomes are made of long strands of DNA, and genes are sections of that DNA','Genes are made of chromosomes, which are made of DNA','DNA is made of genes, which are made of chromosomes','Chromosomes and DNA are unrelated','A chromosome is a long strand of DNA, and each gene is a section of it that carries instructions for a trait.'],
+['How much of a baby’s genetic material comes from each parent?','About half from each parent','All from the mother','All from the father','Two thirds from the mother and one third from the father','Egg and sperm cells each carry half of the genes, so the baby gets a mix from both parents.'],
+['How many chromosomes are in a typical human body cell?','46 (23 pairs)','23','92','64','Humans have 23 pairs of chromosomes. One chromosome in each pair comes from each parent.'],
+['Gregor Mendel is called the founder of genetics. What did he study?','How traits are passed down in pea plants','How traits are passed down in fruit flies','Human blood types','Bacteria in soil','Mendel tracked traits such as flower colour from parent pea plants to their offspring.'],
+['What does DNA stand for?','Deoxyribonucleic acid','Dinucleic amino acid','Deoxyribose nitrogen acid','Double nucleic atom','DNA is the long molecule that stores genetic information in every cell.'],
+['A mutation changes a gene’s DNA when it is copied. What is a possible result?','A trait may change, adding variation to a species over time','All the genes in the cell are deleted','The organism no longer needs genes','The change is always harmful','Mutations create new versions of genes, which is one source of variation and a basis for evolution.']
+],1],
+['Bill Nye video: Cells',[
+['About how many cells are in the human body, according to the video?','About 100 trillion','About 100 million','About 100 thousand','About 1 billion','The human body is made of roughly 100 trillion cells, which is why they are described as tiny building blocks.'],
+['Bill Nye compares cells to bricks. How are cells different from bricks?','Cells are alive','Cells are always bigger','Cells are all identical','Cells cannot be joined together','Cells are like building blocks, but unlike bricks they are living and can grow, take in materials, and divide.'],
+['Which two structures do plant cells have that animal cells do not?','A cell wall and chloroplasts','A nucleus and a cell membrane','Mitochondria and cytoplasm','DNA and a nucleus','Plant cells have a rigid cell wall and chloroplasts for photosynthesis. Animal cells have neither.'],
+['Your body has nerve cells, muscle cells, and blood cells. What does this show?','Different types of cells have different jobs','Each type of cell has different DNA','Only some of your cells are alive','Cells cannot divide','Cells are specialized for their jobs, but they all carry the same DNA.'],
+['A child grows taller as more cells are produced than are dying. What is happening?','The body is growing','The body is shrinking','The cells have stopped working','DNA is being lost','When new cells are made faster than old ones die, the total number of cells increases and the body grows.'],
+['Which statement is TRUE about all living things?','They are made of one or more cells','They all have a cell wall','They are all made of many cells','They all have chloroplasts','Some organisms, such as bacteria, are a single cell. Others, like humans, have trillions.'],
+['Where do new cells come from?','Existing cells dividing','Non-living matter','Food turning into cells','They appear when the body needs them','Cells are derived from cells. New cells form when existing cells divide by mitosis.']
+],1]]},
 {id:'chem',n:'Chemistry',c:'#8b5cf6',t:[
 ['Atoms and the periodic table',[
 ['An atom has atomic number 15 and mass number 31. How many neutrons does it have?','16','15','31','46','Neutrons = mass number − atomic number = 31 − 15 = 16.'],
@@ -116,21 +135,21 @@ earth:[
 };
 const $=document.getElementById('app');let st={};
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const all=s=>s.t.flatMap(t=>t[1]);
+const all=s=>s.t.filter(t=>!t[2]).flatMap(t=>t[1]);
 
 function home(){
   $.innerHTML='<h1>Grade 9 Science practice</h1><p class="mu">Based on the BC curriculum. Pick a subject.</p>'+
-  D.map(s=>`<button class="card" data-a="sub" data-i="${s.id}" style="--c:${s.c}"><b>${s.n}</b><span>${s.t.length} topics, ${all(s).length} questions</span></button>`).join('')+
+  D.map(s=>`<button class="card" data-a="sub" data-i="${s.id}" style="--c:${s.c}"><b>${s.n}</b><span>${s.t.length} topics, ${s.t.reduce((n,t)=>n+t[1].length,0)} questions</span></button>`).join('')+
   '<button class="card" data-a="mix" style="--c:var(--ac)"><b>Mix of everything</b><span>10 random questions from all subjects</span></button>';
 }
 function sub(id){
   const s=D.find(x=>x.id==id);
   $.innerHTML=`<button class="back" data-a="home">← Back</button><h1>${s.n}</h1><p class="mu">Choose a topic.</p>`+
   s.t.map((t,j)=>`<button class="card" data-a="topic" data-i="${id}" data-j="${j}" style="--c:${s.c}"><b>${t[0]}</b><span>${t[1].length} questions</span></button>`).join('')+
-  `<button class="card" data-a="topic" data-i="${id}" data-j="all" style="--c:${s.c}"><b>All ${s.n.toLowerCase()} topics</b><span>${all(s).length} questions</span></button>`;
+  `<button class="card" data-a="topic" data-i="${id}" data-j="all" style="--c:${s.c}"><b>All ${s.n.toLowerCase()} topics${s.t.some(t=>t[2])?' (without the videos)':''}</b><span>${all(s).length} questions</span></button>`+(s.id=='bio'?'<p class="mu">The Bill Nye video topics are left out of the mixed and “all topics” quizzes. <a href="https://youtu.be/NTBN1laXnbo" target="_blank" rel="noopener">Watch the Genes episode</a>.</p>':'');
 }
-function start(src,again,sub,ch){
-  st={again,sub,ch,src,i:0,sc:0,miss:[],qs:sh(src).map(q=>({q:q[0],c:q[1],o:sh(q.slice(1,-1)),e:q[q.length-1]}))};
+function start(src,again,sub,ch,vid){
+  st={again,sub,ch,vid,src,i:0,sc:0,miss:[],qs:sh(src).map(q=>({q:q[0],c:q[1],o:sh(q.slice(1,-1)),e:q[q.length-1]}))};
   show();
 }
 function show(){
@@ -150,14 +169,14 @@ function done(){
   const n=st.qs.length,p=st.sc/n;
   $.innerHTML=`<h1>Results</h1><div class="score">${st.sc} / ${n}</div><p class="mu">${p==1?'Perfect score!':p>=.7?'Nice work. Review the ones you missed below.':'Good practice. Look over the ones you missed and try again.'}</p>`+
   (st.miss.length?'<h2>To review</h2><ul>'+st.miss.map(m=>`<li>${m.q}<br><span class="mu">Answer: ${m.c}</span></li>`).join('')+'</ul>':'')+
-  (st.ch?'':'<button class="next" data-a="chal">Try the challenge round</button>')+'<button class="next alt" data-a="again">Try again</button><button class="next alt" data-a="home">Back to menu</button>';
+  (st.ch||st.vid?'':'<button class="next" data-a="chal">Try the challenge round</button>')+'<button class="next alt" data-a="again">Try again</button><button class="next alt" data-a="home">Back to menu</button>';
 }
 $.onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,d=b.dataset;
   if(a=='home')home();
   else if(a=='sub')sub(d.i);
-  else if(a=='topic'){const s=D.find(x=>x.id==d.i);const f=()=>start(d.j=='all'?all(s):s.t[d.j][1],f,d.i);f()}
+  else if(a=='topic'){const s=D.find(x=>x.id==d.i);const t=s.t[d.j];const f=()=>start(t?t[1]:all(s),f,d.i,0,t&&t[2]);f()}
   else if(a=='mix'){const f=()=>start(sh(D.flatMap(all)).slice(0,10),f);f()}
   else if(a=='chal'){const f=()=>start(st.sub?CH[st.sub]:sh(Object.values(CH).flat()).slice(0,6),f,st.sub,true);f()}
   else if(a=='ans')ans(+d.k);
