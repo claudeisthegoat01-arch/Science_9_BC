@@ -30,6 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer;text-align:left}
 .fb.bad{background:var(--nob)}
 .next{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:12px 20px;font-weight:600;margin-right:8px}
 .alt{background:none;color:var(--ac);border:1px solid var(--ac)}
+.next{margin-bottom:8px}
 .score{font-size:3rem;font-weight:700;margin:.2em 0}
 li{margin-bottom:10px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
@@ -100,6 +101,27 @@ const D=[
 ['Why is more CO₂ from human activity a concern?','It strengthens the greenhouse effect and warms the climate','It adds extra oxygen to the air','It cools the oceans','It stops the water cycle','Extra greenhouse gases trap more heat, which changes global climate patterns.'],
 ['Which sphere includes all of Earth’s water (oceans, lakes, ice)?','Hydrosphere','Geosphere','Biosphere','Atmosphere','The hydrosphere is all of Earth’s water in every form.']]]]}
 ];
+const CH={
+bio:[
+['A skin cell has 46 chromosomes. How many chromosomes does each daughter cell have after mitosis?','46','23','92','It depends on the stage','Mitosis keeps the chromosome number the same. The DNA is copied in interphase, then split, so each daughter cell gets 46.'],
+['Which statement about mitosis is TRUE?','The daughter cells are identical to the parent cell','The daughter cells have half the chromosomes','The daughter cells are all genetically different','It only happens in cancer cells','Identical daughter cells are why some organisms reproduce asexually through mitosis.'],
+['Most of a cell’s life cycle is spent in…','interphase','prophase','metaphase','cytokinesis','Cells spend most of their time in interphase growing and copying DNA, not dividing.']],
+chem:[
+['Which element has 3 electron shells and 7 valence electrons?','Chlorine','Fluorine','Bromine','Argon','Chlorine is 2, 8, 7. Fluorine also has 7 valence electrons but only 2 shells.'],
+['Which compound is NOT named using prefixes?','MgCl₂','CCl₄','SO₃','N₂O₄','Prefixes are for covalent compounds (two non-metals). MgCl₂ is ionic, so it is magnesium chloride.'],
+['An atom has 8 protons, 8 neutrons, and 10 electrons. What is it?','An oxide ion with a 2− charge','A neutral oxygen atom','An oxide ion with a 2+ charge','A neon atom','8 protons means oxygen. Two extra electrons give a charge of 2−.'],
+['What is the name of Fe₂O₃, where iron has a 3+ charge?','Iron(III) oxide','Iron oxide','Diiron trioxide','Iron(II) oxide','Iron can form more than one ion, so the charge is shown in Roman numerals. Fe₂O₃ contains Fe³⁺.']],
+phys:[
+['A 9 V battery powers two identical bulbs in series. What is the voltage across each bulb?','4.5 V','9 V','18 V','0 V','In a series circuit the voltage is shared. Identical bulbs split it evenly.'],
+['You rub a balloon on your hair and both become charged. How do their charges compare?','They are opposite','They are both positive','They are both negative','Only the balloon is charged','Electrons move from one object to the other, so one ends up negative and the other positive.'],
+['A 6 V battery pushes 0.5 A through a resistor. If you double the resistance and keep 6 V, the current becomes…','0.25 A','1 A','0.5 A','3 A','R = 6 ÷ 0.5 = 12 Ω. Doubled is 24 Ω, so I = 6 ÷ 24 = 0.25 A.'],
+['A negatively charged rod is held near (not touching) a neutral metal sphere. What happens?','Electrons in the sphere are pushed away from the rod','Protons in the sphere move toward the rod','The sphere becomes fully negative at once','Nothing moves','Charges separate by induction. Electrons are repelled, leaving the near side positive.']],
+earth:[
+['Which gas makes up most of Earth’s atmosphere?','Nitrogen','Oxygen','Carbon dioxide','Argon','Nitrogen is about 78% of the air, but it is not a greenhouse gas.'],
+['Which of these is NOT part of the carbon cycle?','Nitrogen fixation','Photosynthesis','Cellular respiration','Burning fossil fuels','Nitrogen fixation belongs to the nitrogen cycle.'],
+['Water vapour is a greenhouse gas. Why do scientists focus on CO₂ for human-caused warming?','Humans change CO₂ levels directly, while water vapour mostly responds to temperature','Water vapour is not a greenhouse gas','CO₂ is the only greenhouse gas','Water vapour cools the planet','Warmer air holds more water vapour, so it amplifies warming rather than starting it.'],
+['Where does most of a tree’s mass come from?','The air (CO₂) and water','Minerals from the soil','Sunlight energy','Decomposed leaves','Trees build wood from CO₂ and water, so very little of their mass comes from soil.']]
+};
 const $=document.getElementById('app');let st={};
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const all=s=>s.t.flatMap(t=>t[1]);
@@ -115,13 +137,13 @@ function sub(id){
   s.t.map((t,j)=>`<button class="card" data-a="topic" data-i="${id}" data-j="${j}" style="--c:${s.c}"><b>${t[0]}</b><span>${t[1].length} questions</span></button>`).join('')+
   `<button class="card" data-a="topic" data-i="${id}" data-j="all" style="--c:${s.c}"><b>All ${s.n.toLowerCase()} topics</b><span>${all(s).length} questions</span></button>`;
 }
-function start(src,again){
-  st={again,src,i:0,sc:0,miss:[],qs:sh(src).map(q=>({q:q[0],c:q[1],o:sh(q.slice(1,-1)),e:q[q.length-1]}))};
+function start(src,again,sub,ch){
+  st={again,sub,ch,src,i:0,sc:0,miss:[],qs:sh(src).map(q=>({q:q[0],c:q[1],o:sh(q.slice(1,-1)),e:q[q.length-1]}))};
   show();
 }
 function show(){
   const q=st.qs[st.i];
-  $.innerHTML=`<button class="back" data-a="home">← Quit</button><p class="mu">Question ${st.i+1} of ${st.qs.length}</p><div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div><h2>${q.q}</h2>`+
+  $.innerHTML=`<button class="back" data-a="home">← Quit</button><p class="mu">${st.ch?'Challenge: ':''}Question ${st.i+1} of ${st.qs.length}</p><div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div><h2>${q.q}</h2>`+
   q.o.map((o,k)=>`<button class="opt" data-a="ans" data-k="${k}">${o}</button>`).join('')+'<div id="fb" aria-live="polite"></div>';
 }
 function ans(k){
@@ -136,15 +158,16 @@ function done(){
   const n=st.qs.length,p=st.sc/n;
   $.innerHTML=`<h1>Results</h1><div class="score">${st.sc} / ${n}</div><p class="mu">${p==1?'Perfect score!':p>=.7?'Nice work. Review the ones you missed below.':'Good practice. Look over the ones you missed and try again.'}</p>`+
   (st.miss.length?'<h2>To review</h2><ul>'+st.miss.map(m=>`<li>${m.q}<br><span class="mu">Answer: ${m.c}</span></li>`).join('')+'</ul>':'')+
-  '<button class="next" data-a="again">Try again</button><button class="next alt" data-a="home">Back to menu</button>';
+  (st.ch?'':'<button class="next" data-a="chal">Try the challenge round</button>')+'<button class="next alt" data-a="again">Try again</button><button class="next alt" data-a="home">Back to menu</button>';
 }
 $.onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,d=b.dataset;
   if(a=='home')home();
   else if(a=='sub')sub(d.i);
-  else if(a=='topic'){const s=D.find(x=>x.id==d.i);const f=()=>start(d.j=='all'?all(s):s.t[d.j][1],f);f()}
+  else if(a=='topic'){const s=D.find(x=>x.id==d.i);const f=()=>start(d.j=='all'?all(s):s.t[d.j][1],f,d.i);f()}
   else if(a=='mix'){const f=()=>start(sh(D.flatMap(all)).slice(0,10),f);f()}
+  else if(a=='chal'){const f=()=>start(st.sub?CH[st.sub]:sh(Object.values(CH).flat()).slice(0,6),f,st.sub,true);f()}
   else if(a=='ans')ans(+d.k);
   else if(a=='next'){st.i++;st.i<st.qs.length?show():done()}
   else if(a=='again')st.again();
