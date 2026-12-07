@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Science 9 Practice</title>
+<style>
+:root{--bg:#eef3f6;--sf:#fff;--ink:#14242e;--mu:#52646f;--ln:#cfdbe2;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--ac:#0f5f7a;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--sf:#1a2a33;--ink:#e8f0f4;--mu:#9fb3bf;--ln:#2c4350;--ok:#4ade80;--okb:#123524;--no:#f87171;--nob:#3b1717;--ac:#7cc4dd;--acx:#0f1a20}}
+:root[data-theme="dark"]{--bg:#0f1a20;--sf:#1a2a33;--ink:#e8f0f4;--mu:#9fb3bf;--ln:#2c4350;--ok:#4ade80;--okb:#123524;--no:#f87171;--nob:#3b1717;--ac:#7cc4dd;--acx:#0f1a20}
+*{box-sizing:border-box}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}
+h2{font-size:1.3rem;line-height:1.35;margin:.8em 0}
+.mu{color:var(--mu);margin:.2em 0 1em}
+button{font:inherit;color:inherit;cursor:pointer;text-align:left}
+.card,.opt{display:block;width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+.card{border-left:6px solid var(--c)}
+.card b{display:block}
+.card span{color:var(--mu);font-size:.9rem}
+.card:hover,.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.no{background:var(--nob);border-color:var(--no)}
+.opt:disabled{cursor:default}
+.back{background:none;border:0;color:var(--ac);padding:4px 0;font-size:.95rem}
+.bar{height:6px;background:var(--ln);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.fb{padding:12px 14px;border-radius:10px;margin:12px 0}
+.fb.good{background:var(--okb)}
+.fb.bad{background:var(--nob)}
+.next{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:12px 20px;font-weight:600;margin-right:8px}
+.alt{background:none;color:var(--ac);border:1px solid var(--ac)}
+.score{font-size:3rem;font-weight:700;margin:.2em 0}
+li{margin-bottom:10px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style></head><body><main id="app"></main>
+<script>
+// Each question: [text, correct answer, wrong, wrong, wrong, explanation]
+const D=[
+{id:'bio',n:'Biology',c:'#2e9b57',t:[
+['Mitosis and the cell cycle',[
+['What is the correct order of the stages of mitosis?','Prophase, metaphase, anaphase, telophase','Metaphase, prophase, telophase, anaphase','Anaphase, prophase, metaphase, telophase','Prophase, anaphase, metaphase, telophase','Remember PMAT: chromosomes condense, line up, get pulled apart, then two new nuclei form.'],
+['Mitosis produces…','two genetically identical daughter cells','four genetically different cells','two cells with half the DNA','one cell with double the DNA','Mitosis makes two cells that each have a full, identical copy of the DNA.'],
+['During which stage do the chromosomes line up along the middle of the cell?','Metaphase','Prophase','Anaphase','Telophase','In metaphase the chromosomes line up at the cell’s equator so they can be pulled apart evenly.'],
+['When is the cell’s DNA copied?','Interphase','Prophase','Anaphase','Cytokinesis','DNA replicates during interphase, before mitosis starts, so each new cell gets a full set.'],
+['What happens in cytokinesis?','The cytoplasm divides to form two separate cells','The chromosomes are copied','The nuclear membrane disappears','The spindle fibres form','Cytokinesis is the final split of the cytoplasm, usually overlapping with telophase.'],
+['Which is a main purpose of mitosis in your body?','Growth and repair of tissues','Making sperm and egg cells','Digesting food','Making antibodies','Mitosis replaces damaged cells and lets you grow. Sex cells are made by meiosis.']]],
+['Reproduction, stem cells, and cancer',[
+['Which is an example of asexual reproduction?','A strawberry plant growing runners','A dog giving birth to puppies','A bird laying fertilized eggs','A flower pollinated by a bee','Asexual reproduction needs only one parent, and the offspring are genetically identical to it.'],
+['Why does sexual reproduction increase variation in a population?','Offspring get a mix of DNA from two parents','Offspring are clones of one parent','DNA is never copied','Every offspring has the same traits','Combining DNA from two parents makes new combinations of traits.'],
+['What can stem cells do that most body cells cannot?','Develop into many types of specialized cells','Live forever without dividing','Skip the cell cycle','Turn into a whole new organism','Stem cells are unspecialized and can differentiate into specialized cells.'],
+['Cancer happens when…','cells divide uncontrollably and form a tumour','cells stop dividing completely','cells run out of DNA','cells absorb too much water','Cancer cells ignore the signals that normally control the cell cycle.'],
+['A cell that has become specialized for a job, such as a nerve cell, has gone through…','differentiation','fertilization','cytokinesis','replication','Differentiation is how cells become specialized in structure and function.']]]]},
+{id:'chem',n:'Chemistry',c:'#8b5cf6',t:[
+['Atoms and the periodic table',[
+['Which subatomic particle has a positive charge?','Proton','Electron','Neutron','Nucleus','Protons are positive, electrons are negative, and neutrons have no charge.'],
+['The atomic number of an element tells you its number of…','protons','neutrons','electron shells','isotopes','Atomic number is the number of protons, which makes each element unique.'],
+['How many electrons can fit in the first electron shell?','2','4','8','18','The first shell holds 2 electrons, and the second holds up to 8.'],
+['Elements in the same group (column) of the periodic table have the same number of…','valence electrons','protons','neutrons','electron shells','The same number of valence electrons gives similar chemical properties.'],
+['Why are noble gases (Group 18) so unreactive?','They have a full outer shell of electrons','They have no electrons','They are all liquids','They have one valence electron','A full valence shell is stable, so they rarely gain, lose, or share electrons.'],
+['Sodium has atomic number 11. How many electrons are in its outer shell?','1','2','8','11','Sodium is 2, 8, 1, so it has 1 valence electron and easily loses it.']]],
+['Naming and writing compounds',[
+['What is the name of NaCl?','Sodium chloride','Sodium chlorine','Sodium chlorate','Salt chloride','In ionic compounds the metal keeps its name and the non-metal ends in -ide.'],
+['What is the name of MgO?','Magnesium oxide','Magnesium oxygen','Manganese oxide','Magnesium monoxide','Ionic compounds use metal name + non-metal with an -ide ending, with no prefixes.'],
+['What is the formula for calcium chloride?','CaCl₂','CaCl','Ca₂Cl','CaCl₃','Ca forms 2+ and Cl forms 1−, so you need two chloride ions to balance.'],
+['What is the formula for aluminum oxide?','Al₂O₃','AlO','Al₃O₂','AlO₃','Al³⁺ and O²⁻: criss-cross the charges to get Al₂O₃.'],
+['What is the name of CO₂?','Carbon dioxide','Carbon oxide','Monocarbon dioxide','Carbonic oxide','Covalent compounds use prefixes: di- means two. Mono- is dropped on the first element.'],
+['What is the name of N₂O?','Dinitrogen monoxide','Nitrogen oxide','Nitrous dioxide','Dinitrogen dioxide','Two nitrogen atoms is dinitrogen, and one oxygen is monoxide.']]],
+['Ionic and covalent bonds',[
+['Ionic bonds usually form between…','a metal and a non-metal','two metals','two non-metals','two noble gases','Metals lose electrons and non-metals gain them, so the ions attract.'],
+['In a covalent bond, atoms…','share electrons','transfer electrons completely','share protons','lose all their valence electrons','Non-metals share electrons to fill their outer shells.'],
+['Which of these is a covalent (molecular) compound?','CH₄','NaCl','MgO','KBr','CH₄ is made only of non-metals, so it shares electrons. The others are metal + non-metal.'],
+['When a metal atom loses electrons it becomes…','a positive ion','a negative ion','a neutral atom','an isotope','Losing negative electrons leaves more protons than electrons, so the charge is positive.'],
+['Which property is typical of ionic compounds?','High melting point','Gas at room temperature','Never conduct electricity, even when dissolved','Soft and low boiling point','Strong attractions between ions take a lot of energy to break.']]]]},
+{id:'phys',n:'Physics',c:'#e08a00',t:[
+['Static electricity',[
+['What happens when two objects with the same type of charge are brought together?','They repel','They attract','Nothing happens','They swap charges','Like charges repel, and opposite charges attract.'],
+['Which particles move when an object becomes charged by rubbing?','Electrons','Protons','Neutrons','Nuclei','Protons are stuck in the nucleus, so electrons are the ones that transfer.'],
+['An object that has gained extra electrons is…','negatively charged','positively charged','neutral','a conductor','Extra electrons means more negative charge than positive.'],
+['Which material is the best electrical conductor?','Copper','Rubber','Plastic','Glass','Metals like copper have electrons that move freely.'],
+['Charging by conduction means…','charging by direct contact','charging without touching','rubbing two insulators together','removing all protons','In conduction, charge transfers when a charged object touches another. Induction happens without touching.']]],
+['Current, voltage, and circuits',[
+['Which equation is Ohm’s law?','V = I × R','I = V × R','R = V × I','V = I ÷ R','Voltage equals current times resistance.'],
+['A 6 Ω resistor has 2 A of current through it. What is the voltage across it?','12 V','3 V','8 V','4 V','V = I × R = 2 × 6 = 12 V.'],
+['A 12 V battery is connected to a 4 Ω resistor. What is the current?','3 A','48 A','8 A','0.33 A','I = V ÷ R = 12 ÷ 4 = 3 A.'],
+['In a series circuit, what happens if one bulb burns out?','All the bulbs go out','Only that bulb goes out','The others get brighter','Nothing changes','A series circuit has one path, so a break stops the current everywhere.'],
+['What is the unit for electric current?','Ampere (A)','Volt (V)','Ohm (Ω)','Watt (W)','Current is measured in amperes, voltage in volts, and resistance in ohms.'],
+['How is a voltmeter connected to measure the voltage across a component?','In parallel with the component','In series with the component','Anywhere, it doesn’t matter','Only directly across the battery','Voltmeters go in parallel, while ammeters go in series.']]]]},
+{id:'earth',n:'Earth science',c:'#2a8fd1',t:[
+['Cycles of matter',[
+['What is the process by which plants release water vapour into the air?','Transpiration','Condensation','Precipitation','Infiltration','Plants lose water through tiny pores in their leaves, adding to the water cycle.'],
+['How does carbon move from the atmosphere into living things?','Photosynthesis','Respiration','Combustion','Decomposition','Plants take in CO₂ and use it to build sugars during photosynthesis.'],
+['What do nitrogen-fixing bacteria do?','Convert nitrogen gas into forms plants can use','Release oxygen','Make carbon dioxide from rocks','Evaporate water','Plants can’t use N₂ from the air, so bacteria convert it into compounds like ammonia and nitrates.'],
+['Which sphere includes all living things?','Biosphere','Hydrosphere','Geosphere','Atmosphere','Bio means life. Hydro is water, and geo is rock and soil.'],
+['Burning fossil fuels mainly adds which gas to the atmosphere?','Carbon dioxide','Oxygen','Nitrogen','Helium','Fossil fuels store carbon removed from the air long ago, and burning releases it as CO₂.']]],
+['Energy flow and climate',[
+['What is the main source of energy for Earth’s systems?','The Sun','Earth’s core','The Moon','Volcanoes','Solar energy drives weather, the water cycle, and photosynthesis.'],
+['Which of these is a greenhouse gas?','Methane','Nitrogen','Oxygen','Argon','Methane, CO₂, and water vapour trap heat. Nitrogen and oxygen make up most of the air but don’t.'],
+['What does the greenhouse effect do?','Traps heat radiated from Earth’s surface','Blocks all sunlight','Cools the planet','Creates the ozone layer','Greenhouse gases absorb and re-emit heat, keeping Earth warm enough for life.'],
+['Why is more CO₂ from human activity a concern?','It strengthens the greenhouse effect and warms the climate','It adds extra oxygen to the air','It cools the oceans','It stops the water cycle','Extra greenhouse gases trap more heat, which changes global climate patterns.'],
+['Which sphere includes all of Earth’s water (oceans, lakes, ice)?','Hydrosphere','Geosphere','Biosphere','Atmosphere','The hydrosphere is all of Earth’s water in every form.']]]]}
+];
+const $=document.getElementById('app');let st={};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=s=>s.t.flatMap(t=>t[1]);
+
+function home(){
+  $.innerHTML='<h1>Grade 9 Science practice</h1><p class="mu">Based on the BC curriculum. Pick a subject.</p>'+
+  D.map(s=>`<button class="card" data-a="sub" data-i="${s.id}" style="--c:${s.c}"><b>${s.n}</b><span>${s.t.length} topics, ${all(s).length} questions</span></button>`).join('')+
+  '<button class="card" data-a="mix" style="--c:var(--ac)"><b>Mix of everything</b><span>10 random questions from all subjects</span></button>';
+}
+function sub(id){
+  const s=D.find(x=>x.id==id);
+  $.innerHTML=`<button class="back" data-a="home">← Back</button><h1>${s.n}</h1><p class="mu">Choose a topic.</p>`+
+  s.t.map((t,j)=>`<button class="card" data-a="topic" data-i="${id}" data-j="${j}" style="--c:${s.c}"><b>${t[0]}</b><span>${t[1].length} questions</span></button>`).join('')+
+  `<button class="card" data-a="topic" data-i="${id}" data-j="all" style="--c:${s.c}"><b>All ${s.n.toLowerCase()} topics</b><span>${all(s).length} questions</span></button>`;
+}
+function start(src,again){
+  st={again,src,i:0,sc:0,miss:[],qs:sh(src).map(q=>({q:q[0],c:q[1],o:sh(q.slice(1,-1)),e:q[q.length-1]}))};
+  show();
+}
+function show(){
+  const q=st.qs[st.i];
+  $.innerHTML=`<button class="back" data-a="home">← Quit</button><p class="mu">Question ${st.i+1} of ${st.qs.length}</p><div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div><h2>${q.q}</h2>`+
+  q.o.map((o,k)=>`<button class="opt" data-a="ans" data-k="${k}">${o}</button>`).join('')+'<div id="fb" aria-live="polite"></div>';
+}
+function ans(k){
+  const q=st.qs[st.i],ok=q.o[k]==q.c;
+  document.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(q.o[n]==q.c)b.classList.add('ok');else if(n==k)b.classList.add('no')});
+  if(ok)st.sc++;else st.miss.push(q);
+  const last=st.i==st.qs.length-1;
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct!':'Not quite.'}</b> ${q.e}</div><button class="next" data-a="next">${last?'See results':'Next question'}</button>`;
+  document.getElementById('fb').scrollIntoView({block:'nearest'});
+}
+function done(){
+  const n=st.qs.length,p=st.sc/n;
+  $.innerHTML=`<h1>Results</h1><div class="score">${st.sc} / ${n}</div><p class="mu">${p==1?'Perfect score!':p>=.7?'Nice work. Review the ones you missed below.':'Good practice. Look over the ones you missed and try again.'}</p>`+
+  (st.miss.length?'<h2>To review</h2><ul>'+st.miss.map(m=>`<li>${m.q}<br><span class="mu">Answer: ${m.c}</span></li>`).join('')+'</ul>':'')+
+  '<button class="next" data-a="again">Try again</button><button class="next alt" data-a="home">Back to menu</button>';
+}
+$.onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,d=b.dataset;
+  if(a=='home')home();
+  else if(a=='sub')sub(d.i);
+  else if(a=='topic'){const s=D.find(x=>x.id==d.i);const f=()=>start(d.j=='all'?all(s):s.t[d.j][1],f);f()}
+  else if(a=='mix'){const f=()=>start(sh(D.flatMap(all)).slice(0,10),f);f()}
+  else if(a=='ans')ans(+d.k);
+  else if(a=='next'){st.i++;st.i<st.qs.length?show():done()}
+  else if(a=='again')st.again();
+  window.scrollTo(0,0);
+};
+home();
+</script></body></html>
