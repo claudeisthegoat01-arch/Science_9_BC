@@ -8,33 +8,48 @@
 :root[data-theme="dark"]{--bg:#0f1a20;--sf:#1a2a33;--ink:#e8f0f4;--mu:#9fb3bf;--ln:#2c4350;--ok:#4ade80;--okb:#123524;--no:#f87171;--nob:#3b1717;--ac:#7cc4dd;--acx:#0f1a20}
 *{box-sizing:border-box}
 html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(circle at 1px 1px,var(--ln) 1px,transparent 0) 0 0/22px 22px var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
 main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}
-h2{font-size:1.3rem;line-height:1.35;margin:.8em 0}
+h1{font-size:1.8rem;line-height:1.15;margin:.3em 0 .2em;letter-spacing:-.01em}
+h2{font-size:1.3rem;line-height:1.35;margin:0}
 .mu{color:var(--mu);margin:.2em 0 1em}
 button{font:inherit;color:inherit;cursor:pointer;text-align:left}
-.card,.opt{display:block;width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;margin:0 0 10px}
-.card{border-left:6px solid var(--c)}
+.hero{text-align:center;padding:14px 0 10px}
+.hero .big{font-size:3.2rem;line-height:1}
+.card{display:flex;align-items:center;gap:14px;width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 3px 0 var(--ln);transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--c)}
+.card:active{transform:translateY(1px);box-shadow:0 1px 0 var(--c)}
+.ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:color-mix(in srgb,var(--c) 22%,transparent)}
 .card b{display:block}
 .card span{color:var(--mu);font-size:.9rem}
-.card:hover,.opt:hover:not(:disabled){border-color:var(--ac)}
+.card i{margin-left:auto;font-style:normal;color:var(--c);font-size:1.6rem}
+.back{background:none;border:0;color:var(--ac);padding:4px 0;font-size:.95rem}
+.bar{height:10px;background:var(--ln);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:5px;transition:width .3s}
+.qc{background:var(--sf);border:1px solid var(--ln);border-top:6px solid var(--c);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 3px 0 var(--ln)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px;transition:transform .1s,border-color .1s}
+.opt:hover:not(:disabled){border-color:var(--c);transform:translateX(3px)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;background:color-mix(in srgb,var(--c) 22%,transparent)}
 .opt.ok{background:var(--okb);border-color:var(--ok)}
 .opt.no{background:var(--nob);border-color:var(--no)}
 .opt:disabled{cursor:default}
-.back{background:none;border:0;color:var(--ac);padding:4px 0;font-size:.95rem}
-.bar{height:6px;background:var(--ln);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ac)}
-.fb{padding:12px 14px;border-radius:10px;margin:12px 0}
+.ta{width:100%;min-height:120px;font:inherit;color:inherit;background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:12px;resize:vertical}
+.ta:focus{border-color:var(--c)}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--sf))}
+.opt.sel .l{outline:3px solid var(--c);outline-offset:1px}
+.next:disabled{opacity:.45;cursor:default;box-shadow:none}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.fb{padding:12px 14px;border-radius:14px;margin:12px 0;animation:pop .25s ease-out}
 .fb.good{background:var(--okb)}
 .fb.bad{background:var(--nob)}
-.next{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:12px 20px;font-weight:600;margin-right:8px}
-.alt{background:none;color:var(--ac);border:1px solid var(--ac)}
-.next{margin-bottom:8px}
+.next{background:var(--ac);color:var(--acx);border:0;border-radius:12px;padding:12px 20px;font-weight:600;margin:0 8px 8px 0;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.alt{background:none;color:var(--ac);border:2px solid var(--ac);box-shadow:none}
+.ring{width:150px;height:150px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--ln) 0)}
+.ring div{width:120px;height:120px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:2rem;font-weight:700}
 a{color:var(--ac)}
-.score{font-size:3rem;font-weight:700;margin:.2em 0}
 li{margin-bottom:10px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"></main>
 <script>
 // Each question: [text, correct answer, wrong, wrong, wrong, explanation]
@@ -112,6 +127,105 @@ const D=[
 ['Methane traps heat much better per molecule than CO₂, yet CO₂ is a bigger driver of warming. Which fact best explains this?','There is far more CO₂ in the air, and it stays there much longer','Methane is not a greenhouse gas','CO₂ is stronger per molecule','Methane exists only in the ocean','Concentration and lifetime matter as well as strength per molecule.'],
 ['Why does the ocean help moderate climate?','Water absorbs and stores large amounts of heat and releases it slowly','Water heats and cools faster than land','Ocean water reflects all sunlight','Oceans produce no heat','Water’s high heat capacity lets the ocean absorb heat and release it gradually.']]]]}
 ];
+const X={
+'Mitosis and the cell cycle':[
+['Which stage of mitosis comes right after metaphase?','Anaphase','Prophase','Telophase','Interphase','Sister chromatids separate and are pulled apart in anaphase.'],
+['What are the two identical halves of a copied chromosome called?','Sister chromatids','Daughter nuclei','Spindle fibres','Centrioles','After DNA is copied, each chromosome has two sister chromatids joined together.'],
+['What is the job of the spindle fibres during mitosis?','Pull chromosomes or chromatids apart','Copy the DNA','Build the cell membrane','Store energy','Spindle fibres attach to chromosomes and move them toward opposite ends of the cell.'],
+['What happens during telophase?','New nuclear membranes form around the two sets of chromosomes','Chromosomes line up in the middle','Sister chromatids separate','DNA is copied','Telophase is like prophase in reverse: nuclei re-form and the chromosomes unwind.'],
+['Which is the correct order of the cell cycle?','Interphase, mitosis, cytokinesis','Mitosis, interphase, cytokinesis','Cytokinesis, mitosis, interphase','Interphase, cytokinesis, mitosis','The cell grows and copies its DNA, divides its nucleus, and then splits its cytoplasm.']],
+'Reproduction, stem cells, and cancer':[
+['Which organism commonly reproduces by budding?','Yeast','Humans','Frogs','Birds','In budding, a new organism grows out of the parent. This is asexual reproduction.'],
+['What is one advantage of asexual reproduction?','One parent can produce many offspring quickly','It increases genetic variation','It needs two parents','It always makes stronger offspring','Asexual reproduction is fast and needs only one parent, but the offspring are identical.'],
+['Which process makes sex cells (sperm and eggs)?','Meiosis','Mitosis','Cytokinesis','Budding','Meiosis makes cells with half the usual number of chromosomes.'],
+['A cell lost from a scraped knee is replaced through…','mitosis','meiosis','fertilization','budding','Mitosis makes new body cells for growth and repair.'],
+['Which of these can damage DNA and raise cancer risk?','UV radiation from tanning','Drinking water','Sleeping','Eating vegetables','UV light and tobacco smoke can damage DNA, which may lead to uncontrolled cell division.'],
+['Why are stem cells useful in medicine?','They can develop into cells that replace damaged tissue','They never divide','They cannot specialize','They are always cancerous','Because stem cells can differentiate, researchers study them to help repair tissues.']],
+'Atoms and the periodic table':[
+['Where is most of an atom’s mass found?','In the nucleus','In the electron shells','Spread evenly through the atom','In the outer shell','Protons and neutrons are in the nucleus and are much heavier than electrons.'],
+['Which element is in Group 1, Period 2?','Lithium','Sodium','Helium','Beryllium','Period 2 means 2 shells and Group 1 means 1 valence electron: 2, 1 is lithium.'],
+['The periodic table is arranged by increasing…','atomic number','number of neutrons','alphabetical order','atomic radius only','Elements are ordered by atomic number, the number of protons.'],
+['Which group contains the alkali metals?','Group 1','Group 2','Group 17','Group 18','Lithium, sodium, and potassium are in Group 1 and are very reactive.'],
+['Which is a property of most non-metals?','Poor conductors of heat and electricity','Shiny and malleable','Good conductors of electricity','Ductile and easy to bend into wire','Non-metals are generally dull, brittle when solid, and poor conductors.']],
+'Naming and writing compounds':[
+['What is the formula for sodium oxide?','Na₂O','NaO','NaO₂','Na₂O₂','Na⁺ and O²⁻ need two sodium ions to balance one oxide ion.'],
+['What is the name of CaF₂?','Calcium fluoride','Calcium difluoride','Calcium fluorine','Fluorine calcium','Ionic compounds are named metal first, then the non-metal with an -ide ending.'],
+['What is the formula for carbon tetrachloride?','CCl₄','C₄Cl','CCl','C₂Cl₄','Tetra- means four chlorine atoms, and the first element has no prefix.'],
+['What is the name of SF₆?','Sulphur hexafluoride','Sulphur fluoride','Monosulphur hexafluoride','Sulphur sixfluoride','Hexa- means six. Mono- is not used on the first element.'],
+['What is the formula for potassium chloride?','KCl','K₂Cl','KCl₂','K₂Cl₂','K⁺ and Cl⁻ have equal and opposite charges, so they combine one to one.']],
+'Ionic and covalent bonds':[
+['Which of these compounds is ionic?','NaBr','H₂O','CO₂','NH₃','NaBr is a metal and a non-metal. The others contain only non-metals.'],
+['What type of ion do non-metals usually form?','Negative ions','Positive ions','Neutral ions','Ions with no charge','Non-metals gain electrons to fill their outer shell, so they become negative ions.'],
+['Which is typical of molecular (covalent) compounds?','Lower melting points than ionic compounds','Conduct electricity when melted','Very high melting points','Made of a metal and a non-metal','Molecules attract each other weakly, so they melt at lower temperatures.'],
+['What does a covalent bond look like in a diagram?','A shared pair of electrons between two atoms','An electron moving fully to another atom','A nucleus in the middle','A full outer shell on one atom only','Covalent bonds are shared pairs of electrons.'],
+['Oxygen has 6 valence electrons. How many covalent bonds does an oxygen atom usually form?','2','4','6','8','It needs 2 more electrons to reach a full outer shell of 8.'],
+['Which ion does magnesium form?','Mg²⁺','Mg⁺','Mg²⁻','Mg⁻','Magnesium is in Group 2 and loses its 2 valence electrons.']],
+'Static electricity':[
+['Which of these is an insulator?','Plastic','Silver','Copper','Iron','Insulators do not let charge flow easily. Metals are conductors.'],
+['What does the law of conservation of charge say?','Charge cannot be created or destroyed, only transferred','Charge is created when objects are rubbed','Charge is always positive','Charge disappears over time','Rubbing moves existing electrons from one object to another.'],
+['Which method of charging does NOT require contact?','Induction','Conduction','Friction','Touching with a conductor','Induction uses a nearby charged object to rearrange charges.'],
+['Why do small pieces of paper jump to a charged balloon?','Charges in the paper shift, so the near side is attracted','The paper has the same charge as the balloon','Gravity pulls the paper up','The balloon heats the paper','The paper’s charges rearrange, and the side nearest the balloon has the opposite charge.'],
+['A positively charged object is grounded. Which way do electrons move?','From the ground to the object','From the object to the ground','Protons move to the ground','Nothing moves','Electrons flow toward the positive object to neutralize it.'],
+['A negatively charged rod touches the knob of a neutral electroscope. What happens to the leaves?','They repel and spread apart','They attract each other','They turn positive and fall','Nothing changes','The leaves gain the same type of charge, so they repel.']],
+'Current, voltage, and circuits':[
+['Which device measures current in a circuit?','Ammeter','Voltmeter','Resistor','Switch','An ammeter is placed in series to measure current in amperes.'],
+['What happens to the total resistance when you add resistors in series?','It increases','It decreases','It stays the same','It becomes zero','In series, resistances add up.'],
+['In a parallel circuit, if one bulb burns out, the other bulbs…','stay on','all go out','get dimmer','get brighter and burn out','Each branch is a separate path, so the other branches keep working.'],
+['What is the voltage across a 5 Ω resistor carrying 3 A?','15 V','1.7 V','8 V','0.6 V','V = I × R = 3 × 5 = 15 V.'],
+['Electric current is the flow of…','electric charge','protons','light','neutrons','In a wire, current is the movement of charged particles, usually electrons.']],
+'Cycles of matter':[
+['What is the process of water changing from a liquid to a gas?','Evaporation','Condensation','Precipitation','Runoff','Heat from the Sun makes liquid water evaporate.'],
+['Which process returns carbon to the atmosphere from decaying organisms?','Decomposition','Photosynthesis','Condensation','Nitrogen fixation','Decomposers break down dead matter and release CO₂.'],
+['Which gas do plants take in for photosynthesis?','Carbon dioxide','Oxygen','Nitrogen','Methane','Plants use CO₂ and water to make sugars and oxygen.'],
+['Where is most of Earth’s water found?','In the oceans','In rivers','In the atmosphere','In glaciers','About 97% of Earth’s water is in the oceans.'],
+['What is runoff?','Water flowing over land into rivers and oceans','Water vapour rising into the air','Plants releasing water','Water freezing into ice','Precipitation that does not soak into the ground flows across the surface.'],
+['Which sphere do rocks and soil belong to?','Geosphere','Atmosphere','Hydrosphere','Biosphere','The geosphere is Earth’s solid rock, soil, and interior.']],
+'Energy flow and climate':[
+['Which human activity adds methane to the atmosphere?','Raising large numbers of livestock','Planting trees','Using solar panels','Recycling glass','Livestock digestion and landfills release methane.'],
+['Which is one way to reduce greenhouse gas emissions?','Switch to renewable energy such as wind or solar','Burn more coal','Clear more forests','Drive more gasoline vehicles','Renewable energy produces little CO₂ compared with fossil fuels.'],
+['What is one effect of melting glaciers and polar ice sheets?','Sea levels rise','Sea levels fall','The Sun gets hotter','The atmosphere loses water vapour','Meltwater from land ice flows into the oceans.'],
+['How does energy from the Sun reach Earth?','As radiation travelling through space','By conduction through the air','By convection through space','By sound waves','Space is nearly empty, so energy can only travel as radiation.'],
+['Plants transform sunlight into which type of energy?','Chemical energy stored in sugars','Sound energy','Nuclear energy','Electrical energy','Photosynthesis converts light energy into chemical energy.']]
+};
+D.forEach(s=>s.t.forEach(t=>{if(X[t[0]])t[1].push(...X[t[0]])}));
+const SA={
+bio:[
+['Describe what happens to the chromosomes during the four stages of mitosis.','Prophase: chromosomes condense and become visible. Metaphase: they line up in the middle of the cell. Anaphase: sister chromatids are pulled apart to opposite ends. Telophase: new nuclear membranes form around each set.'],
+['Explain why interphase is important before mitosis can happen.','During interphase the cell grows and copies its DNA, so each daughter cell can receive a full, identical set of chromosomes.'],
+['Compare asexual and sexual reproduction in terms of the number of parents and the genetic variation in the offspring.','Asexual reproduction needs one parent and makes genetically identical offspring, so there is little variation. Sexual reproduction needs two parents, and the offspring get a mix of DNA, so there is more variation.'],
+['Explain how cancer develops and why it is dangerous.','Cancer starts when a cell’s cell cycle controls fail and it divides uncontrollably, forming a tumour. Cancer cells can crowd out healthy cells and spread to other parts of the body.'],
+['What is a stem cell, and why are stem cells useful?','A stem cell is an unspecialized cell that can divide and differentiate into specialized cell types. They can be used to study development and possibly to replace damaged tissue.'],
+['Explain why a population of clones could be at risk if the environment changes.','Clones are genetically identical, so they share the same weaknesses. If a disease or change in conditions harms one, it will likely harm all of them, and there is no variation for survivors.']],
+chem:[
+['Explain the difference between an ionic bond and a covalent bond.','In an ionic bond, a metal transfers electrons to a non-metal, forming oppositely charged ions that attract each other. In a covalent bond, two non-metals share electrons.'],
+['Describe how to write the formula for aluminum oxide from the ions Al³⁺ and O²⁻.','Criss-cross the charges to find the subscripts: 2 Al³⁺ (+6) balance 3 O²⁻ (−6), so the formula is Al₂O₃.'],
+['Why are the noble gases so unreactive?','Noble gases already have a full outer shell of electrons, so they are stable and do not need to gain, lose, or share electrons.'],
+['Explain why elements in the same group have similar chemical properties.','Elements in the same group have the same number of valence electrons, so they gain, lose, or share electrons in similar ways when they react.'],
+['Explain how you would name MgCl₂ and CO₂, and why the rules are different.','MgCl₂ is ionic (metal + non-metal), so it is magnesium chloride with no prefixes. CO₂ is covalent (two non-metals), so prefixes are used: carbon dioxide.'],
+['Explain why ionic compounds conduct electricity when dissolved in water but not as solids.','In a solid the ions are locked in place. When dissolved or melted, the ions are free to move and carry charge.']],
+phys:[
+['Explain what happens at the particle level when a balloon becomes charged by rubbing it on hair.','Electrons transfer from one material to the other. The material that gains electrons becomes negative, and the one that loses electrons becomes positive. No charge is created.'],
+['Describe the difference between conductors and insulators, and give an example of each.','Conductors, like copper, let charge flow easily. Insulators, like rubber or plastic, do not let charge flow easily.'],
+['State Ohm’s law and explain what happens to the current if resistance increases while voltage stays the same.','Ohm’s law is V = I × R. If R increases and V stays the same, the current decreases.'],
+['Compare a series circuit and a parallel circuit.','A series circuit has one path, so one break stops everything, and the voltage is shared. A parallel circuit has several paths, so each branch gets the full voltage and the other branches keep working if one fails.'],
+['Explain how a charged object can attract a neutral object without touching it.','Charges in the neutral object shift (induction). The near side gets the opposite charge, so the attraction is stronger than the repulsion from the far side.'],
+['A 12 V battery is connected to a 4 Ω resistor. Calculate the current and show your work.','I = V ÷ R = 12 V ÷ 4 Ω = 3 A.']],
+earth:[
+['Describe how carbon moves between the atmosphere and living things in the carbon cycle.','Plants take in CO₂ from the air during photosynthesis. Animals eat plants, and respiration, decomposition, and burning release CO₂ back to the atmosphere.'],
+['Explain how the greenhouse effect warms Earth.','Greenhouse gases absorb heat radiated from Earth’s surface and re-emit it, which keeps more heat near the surface.'],
+['Explain why burning fossil fuels contributes to climate change.','It releases CO₂ that was stored underground for millions of years, which increases greenhouse gases so more heat is trapped.'],
+['Describe the main steps of the water cycle.','The Sun’s heat causes evaporation, and plants release water by transpiration. The water vapour cools and condenses into clouds, falls as precipitation, and then runs off or soaks into the ground.'],
+['Why are nitrogen-fixing bacteria important to the nitrogen cycle?','Plants cannot use nitrogen gas from the air. These bacteria convert it into usable compounds such as ammonia and nitrates.'],
+['Name the four spheres of Earth and give an example of two of them interacting.','The geosphere, hydrosphere, atmosphere, and biosphere. For example, ocean water (hydrosphere) evaporates into the atmosphere, or plants (biosphere) take in CO₂ from the atmosphere.']]
+};
+function startSA(id,again){
+  st={again,sa:1,vid:1,c:CC,i:0,sc:0,miss:[],qs:sh(SA[id]).slice(0,5).map(q=>({q:q[0],c:q[1]}))};
+  showSA();
+}
+function showSA(){
+  const q=st.qs[st.i];
+  $.innerHTML=`<div style="--c:${st.c}"><button class="back" data-a="home">← Quit</button><p class="mu" style="margin-bottom:6px">✍️ Short answer: Question ${st.i+1} of ${st.qs.length}</p><div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div><div class="qc"><h2>${q.q}</h2></div><textarea class="ta" id="ta" placeholder="Type your answer here…"></textarea><button class="next" id="rev" data-a="reveal" style="margin-top:10px">Show answer</button><div id="fb" aria-live="polite"></div></div>`;
+}
 const CH={
 bio:[
 ['A skin cell has 46 chromosomes. How many chromosomes does each daughter cell have after mitosis?','46','23','92','It depends on the stage','Mitosis keeps the chromosome number the same. The DNA is copied in interphase, then split, so each daughter cell gets 46.'],
@@ -133,56 +247,63 @@ earth:[
 ['Water vapour is a greenhouse gas. Why do scientists focus on CO₂ for human-caused warming?','Humans change CO₂ levels directly, while water vapour mostly responds to temperature','Water vapour is not a greenhouse gas','CO₂ is the only greenhouse gas','Water vapour cools the planet','Warmer air holds more water vapour, so it amplifies warming rather than starting it.'],
 ['Where does most of a tree’s mass come from?','The air (CO₂) and water','Minerals from the soil','Sunlight energy','Decomposed leaves','Trees build wood from CO₂ and water, so very little of their mass comes from soil.']]
 };
-const $=document.getElementById('app');let st={};
+const $=document.getElementById('app');let st={},CC='var(--ac)';
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const all=s=>s.t.filter(t=>!t[2]).flatMap(t=>t[1]);
 
+const IC={bio:'🧬',chem:'🧪',phys:'⚡',earth:'🌍'};
 function home(){
-  $.innerHTML='<h1>Grade 9 Science practice</h1><p class="mu">Based on the BC curriculum. Pick a subject.</p>'+
-  D.map(s=>`<button class="card" data-a="sub" data-i="${s.id}" style="--c:${s.c}"><b>${s.n}</b><span>${s.t.length} topics, ${s.t.reduce((n,t)=>n+t[1].length,0)} questions</span></button>`).join('')+
-  '<button class="card" data-a="mix" style="--c:var(--ac)"><b>Mix of everything</b><span>10 random questions from all subjects</span></button>';
+  $.innerHTML='<div class="hero"><div class="big">🔬</div><h1>Grade 9 Science practice</h1><p class="mu">Based on the BC curriculum. Pick a subject to start.</p></div>'+
+  D.map(s=>`<button class="card" data-a="sub" data-i="${s.id}" style="--c:${s.c}"><div class="ic">${IC[s.id]}</div><div><b>${s.n}</b><span>${s.t.length} topics, ${s.t.reduce((n,t)=>n+t[1].length,0)} questions</span></div><i>›</i></button>`).join('')+
+  '<button class="card" data-a="mix" style="--c:var(--ac)"><div class="ic">🎲</div><div><b>Mix of everything</b><span>10 random questions from all subjects</span></div><i>›</i></button>';
 }
 function sub(id){
   const s=D.find(x=>x.id==id);
-  $.innerHTML=`<button class="back" data-a="home">← Back</button><h1>${s.n}</h1><p class="mu">Choose a topic.</p>`+
-  s.t.map((t,j)=>`<button class="card" data-a="topic" data-i="${id}" data-j="${j}" style="--c:${s.c}"><b>${t[0]}</b><span>${t[1].length} questions</span></button>`).join('')+
-  `<button class="card" data-a="topic" data-i="${id}" data-j="all" style="--c:${s.c}"><b>All ${s.n.toLowerCase()} topics${s.t.some(t=>t[2])?' (without the videos)':''}</b><span>${all(s).length} questions</span></button>`+(s.id=='bio'?'<p class="mu">The Bill Nye video topics are left out of the mixed and “all topics” quizzes. <a href="https://youtu.be/NTBN1laXnbo" target="_blank" rel="noopener">Watch the Genes episode</a>.</p>':'');
+  $.innerHTML=`<button class="back" data-a="home">← Back</button><h1>${IC[id]} ${s.n}</h1><p class="mu">Choose a topic. Each quiz is up to 10 random questions.</p>`+
+  s.t.map((t,j)=>`<button class="card" data-a="topic" data-i="${id}" data-j="${j}" style="--c:${s.c}"><div class="ic">${t[2]?'🎬':IC[id]}</div><div><b>${t[0]}</b><span>${t[1].length} questions</span></div><i>›</i></button>`).join('')+
+  `<button class="card" data-a="topic" data-i="${id}" data-j="all" style="--c:${s.c}"><div class="ic">⭐</div><div><b>All ${s.n.toLowerCase()} topics${s.t.some(t=>t[2])?' (without the videos)':''}</b><span>${all(s).length} questions</span></div><i>›</i></button>`+`<button class="card" data-a="sa" data-i="${id}" style="--c:${s.c}"><div class="ic">✍️</div><div><b>Short answer</b><span>${SA[id].length} open-ended questions, check your own answers</span></div><i>›</i></button>`+
+  (s.id=='bio'?'<p class="mu">The Bill Nye video topics are left out of the mixed and “all topics” quizzes. <a href="https://youtu.be/NTBN1laXnbo" target="_blank" rel="noopener">Watch the Genes episode</a>.</p>':'');
 }
 function start(src,again,sub,ch,vid){
-  st={again,sub,ch,vid,src,i:0,sc:0,miss:[],qs:sh(src).map(q=>({q:q[0],c:q[1],o:sh(q.slice(1,-1)),e:q[q.length-1]}))};
+  st={again,sub,ch,vid,c:CC,src,i:0,sc:0,miss:[],qs:sh(src).slice(0,10).map(q=>({q:q[0],c:q[1],o:sh(q.slice(1,-1)),e:q[q.length-1]}))};
   show();
 }
 function show(){
   const q=st.qs[st.i];
-  $.innerHTML=`<button class="back" data-a="home">← Quit</button><p class="mu">${st.ch?'Challenge: ':''}Question ${st.i+1} of ${st.qs.length}</p><div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div><h2>${q.q}</h2>`+
-  q.o.map((o,k)=>`<button class="opt" data-a="ans" data-k="${k}">${o}</button>`).join('')+'<div id="fb" aria-live="polite"></div>';
+  $.innerHTML=`<div style="--c:${st.c}"><button class="back" data-a="home">← Quit</button><p class="mu" style="margin-bottom:6px">${st.ch?'🔥 Challenge: ':''}Question ${st.i+1} of ${st.qs.length}</p><div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div><div class="qc"><h2>${q.q}</h2></div>`+
+  q.o.map((o,k)=>`<button class="opt" data-a="ans" data-k="${k}"><span class="l">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')+'<button class="next" id="lock" data-a="lock" disabled>Lock in answer</button><div id="fb" aria-live="polite"></div></div>';
 }
+function pick(k){st.sel=k;document.querySelectorAll('.opt').forEach((b,n)=>b.classList.toggle('sel',n==k));document.getElementById('lock').disabled=false}
 function ans(k){
-  const q=st.qs[st.i],ok=q.o[k]==q.c;
-  document.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(q.o[n]==q.c)b.classList.add('ok');else if(n==k)b.classList.add('no')});
+  const q=st.qs[st.i],ok=q.o[k]==q.c;document.getElementById('lock').remove();
+  document.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;b.classList.remove('sel');if(q.o[n]==q.c)b.classList.add('ok');else if(n==k)b.classList.add('no')});
   if(ok)st.sc++;else st.miss.push(q);
   const last=st.i==st.qs.length-1;
-  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct!':'Not quite.'}</b> ${q.e}</div><button class="next" data-a="next">${last?'See results':'Next question'}</button>`;
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'🎉 Correct!':'🤔 Not quite.'}</b> ${q.e}</div><button class="next" data-a="next">${last?'See results':'Next question'}</button>`;
   document.getElementById('fb').scrollIntoView({block:'nearest'});
 }
 function done(){
-  const n=st.qs.length,p=st.sc/n;
-  $.innerHTML=`<h1>Results</h1><div class="score">${st.sc} / ${n}</div><p class="mu">${p==1?'Perfect score!':p>=.7?'Nice work. Review the ones you missed below.':'Good practice. Look over the ones you missed and try again.'}</p>`+
-  (st.miss.length?'<h2>To review</h2><ul>'+st.miss.map(m=>`<li>${m.q}<br><span class="mu">Answer: ${m.c}</span></li>`).join('')+'</ul>':'')+
-  (st.ch||st.vid?'':'<button class="next" data-a="chal">Try the challenge round</button>')+'<button class="next alt" data-a="again">Try again</button><button class="next alt" data-a="home">Back to menu</button>';
+  const n=st.qs.length,p=st.sc/n,e=p==1?'🏆':p>=.7?'🎉':'💪';
+  $.innerHTML=`<div style="--c:${st.c}"><div class="hero"><div class="big">${e}</div><h1>${p==1?'Perfect score!':p>=.7?'Nice work!':'Good practice!'}</h1></div><div class="ring" style="--p:${Math.round(p*100)}"><div>${st.sc} / ${n}</div></div><p class="mu" style="text-align:center">${p==1?'You got every question right.':p>=.7?'Review the ones you missed below.':'Look over the ones you missed and try again.'}</p>`+
+  (st.miss.length?'<h2 style="margin:1em 0 .5em">To review</h2><ul>'+st.miss.map(m=>`<li>${m.q}<br><span class="mu">Answer: ${m.c}</span></li>`).join('')+'</ul>':'')+
+  (st.ch||st.vid?'':'<button class="next" data-a="chal">Try the challenge round</button>')+'<button class="next alt" data-a="again">Try again</button><button class="next alt" data-a="home">Back to menu</button></div>';
 }
 $.onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,d=b.dataset;
   if(a=='home')home();
   else if(a=='sub')sub(d.i);
-  else if(a=='topic'){const s=D.find(x=>x.id==d.i);const t=s.t[d.j];const f=()=>start(t?t[1]:all(s),f,d.i,0,t&&t[2]);f()}
-  else if(a=='mix'){const f=()=>start(sh(D.flatMap(all)).slice(0,10),f);f()}
-  else if(a=='chal'){const f=()=>start(st.sub?CH[st.sub]:sh(Object.values(CH).flat()).slice(0,6),f,st.sub,true);f()}
-  else if(a=='ans')ans(+d.k);
+  else if(a=='topic'){const s=D.find(x=>x.id==d.i);CC=s.c;const t=s.t[d.j];const f=()=>start(t?t[1]:all(s),f,d.i,0,t&&t[2]);f()}
+  else if(a=='mix'){CC='var(--ac)';const f=()=>start(sh(D.flatMap(all)).slice(0,10),f);f()}
+  else if(a=='chal'){CC=st.sub?D.find(x=>x.id==st.sub).c:'var(--ac)';const f=()=>start(st.sub?CH[st.sub]:sh(Object.values(CH).flat()).slice(0,6),f,st.sub,true);f()}
+  else if(a=='sa'){CC=D.find(x=>x.id==d.i).c;const f=()=>startSA(d.i,f);f()}
+  else if(a=='reveal'){const q=st.qs[st.i];document.getElementById('ta').readOnly=true;b.remove();document.getElementById('fb').innerHTML=`<div class="fb good"><b>Model answer</b><br>${q.c}</div><p class="mu">Compare it with your answer. Did you include the key ideas?</p><button class="next" data-a="sagot">✅ I got it</button><button class="next alt" data-a="sanot">🔁 Not quite</button>`;document.getElementById('fb').scrollIntoView({block:'nearest'})}
+  else if(a=='sagot'||a=='sanot'){if(a=='sagot')st.sc++;else st.miss.push(st.qs[st.i]);st.i++;st.i<st.qs.length?showSA():done()}
+  else if(a=='ans')pick(+d.k);
+  else if(a=='lock')ans(st.sel);
   else if(a=='next'){st.i++;st.i<st.qs.length?show():done()}
   else if(a=='again')st.again();
-  window.scrollTo(0,0);
+  if(!['ans','lock','reveal'].includes(a))window.scrollTo(0,0);
 };
 home();
 </script></body></html>
